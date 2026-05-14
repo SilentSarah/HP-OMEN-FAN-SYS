@@ -98,7 +98,7 @@ Tested on **HP OMEN by HP Laptop 16-c0xxx**:
 | Component | Details |
 |---|---|
 | CPU | AMD Ryzen 7 5800H |
-| GPU | AMD RX 6600M (dGPU) + Radeon 680M (iGPU) |
+| GPU | AMD RX 6600M (dGPU) + Radeon Vega 8 (iGPU) |
 | CPU temp sensor | `k10temp` → `/sys/class/hwmon/hwmon6/temp1_input` |
 | CPU fans (read) | `hp-wmi` → `/sys/class/hwmon/hwmon7/fan1_input`, `fan2_input` |
 | CPU fan boost | `hp-wmi` → `/sys/class/hwmon/hwmon7/pwm1_enable` |
@@ -123,7 +123,6 @@ Tested on **HP OMEN by HP Laptop 16-c0xxx**:
 **"Permission denied writing to …"**
 → Run with `sudo`. Writing to `/sys/class/hwmon/*/pwm*` requires root.
 
-**GPU fan shows 0 RPM**
 → The RX 6600M fan stops at low temps (passive cooling). This is normal.
 
 **hwmon paths changed after reboot**
