@@ -1,0 +1,97 @@
+{
+  "_comment": "HP OMEN 16-c0xxx Fan Control Configuration — EC-based direct control",
+  "_ec_info": "CPU fan: EC reg 0x2C | GPU fan: EC reg 0x2D | 0-100=speed%, 0xFF=BIOS auto",
+  "poll_interval": 2,
+  "default_profile": "balanced",
+  "auto_profiling": {
+    "enabled": true,
+    "cpu_load_threshold": 40.0,
+    "gpu_load_threshold": 40.0,
+    "switch_to_profile": "performance",
+    "switch_back_delay": 30
+  },
+  "profiles": {
+    "silent": {
+      "_comment": "Quiet operation, fans stay low, noise minimised",
+      "cpu_fan_curve": [
+        [0,  20],
+        [50, 25],
+        [65, 35],
+        [75, 45],
+        [85, 60],
+        [90, 80],
+        [95, 100]
+      ],
+      "gpu_fan_curve": [
+        [0,  20],
+        [40, 25],
+        [55, 35],
+        [65, 45],
+        [75, 60],
+        [85, 80],
+        [95, 100]
+      ]
+    },
+    "balanced": {
+      "_comment": "Default — good noise/thermal balance for everyday use",
+      "cpu_fan_curve": [
+        [0,  25],
+        [50, 35],
+        [65, 50],
+        [75, 65],
+        [82, 78],
+        [88, 90],
+        [95, 100]
+      ],
+      "gpu_fan_curve": [
+        [0,  25],
+        [40, 35],
+        [55, 50],
+        [65, 65],
+        [75, 78],
+        [85, 90],
+        [95, 100]
+      ]
+    },
+    "performance": {
+      "_comment": "Aggressive ramp — best thermals for gaming/rendering",
+      "cpu_fan_curve": [
+        [0,  35],
+        [45, 50],
+        [60, 65],
+        [70, 80],
+        [80, 90],
+        [88, 100]
+      ],
+      "gpu_fan_curve": [
+        [0,  35],
+        [35, 50],
+        [50, 65],
+        [60, 78],
+        [70, 90],
+        [80, 100]
+      ]
+    },
+    "custom": {
+      "_comment": "Edit these curves freely — temp in °C, fan in %",
+      "cpu_fan_curve": [
+        [0,  25],
+        [50, 35],
+        [65, 50],
+        [75, 65],
+        [82, 78],
+        [88, 90],
+        [95, 100]
+      ],
+      "gpu_fan_curve": [
+        [0,  25],
+        [40, 35],
+        [55, 50],
+        [65, 65],
+        [75, 78],
+        [85, 90],
+        [95, 100]
+      ]
+    }
+  }
+}
